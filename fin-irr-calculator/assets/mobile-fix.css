@@ -81,3 +81,30 @@
 /* คำอธิบายในวงเล็บท้ายชื่อช่อง เดิมเขียน font-size:11px ไว้ใน style ของแท็กเอง
    ซึ่ง CSS ทับไม่ได้ จึงย้ายมาเป็นคลาสแทน */
 .lbl-note { font-size: 12.5px; color: var(--text-3); font-weight: 400; }
+
+/* ══════════════════════════════════════════════════════════════
+   [แก้บั๊ก] แถบบนจอขนาดกลาง (761–1180px เช่น แท็บเล็ต / หน้าต่างครึ่งจอ)
+   เมนู 6 ปุ่มยาวเกินที่ว่าง ชื่อแบรนด์ซึ่งตั้ง white-space:nowrap
+   แต่ไม่ได้ตัดส่วนเกิน จึงไหลไปซ้อนอยู่ใต้ปุ่ม "2provi.com / ทีมตัวแทน"
+
+   แก้สามชั้น
+   1) ชื่อแบรนด์หดได้และตัดท้ายด้วย … แทนการล้น — ไม่ซ้อนอีกไม่ว่าจอกว้างเท่าไร
+   2) จอกลางย่อระยะปุ่มเมนูลงและซ่อนบรรทัดชื่อตัวแทน
+   3) จอแคบกว่า 900px เหลือแค่โลโก้ เพราะที่ว่างไม่พอให้อ่านชื่อได้อยู่แล้ว
+   ══════════════════════════════════════════════════════════════ */
+.brand { flex: 1 1 auto; }
+.brand-text { overflow: hidden; }
+.brand-name, .brand-sub { display: block; overflow: hidden; text-overflow: ellipsis; }
+.topbar .nav { flex: 0 0 auto; }
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .topbar-inner { gap: 10px; }
+  .brand-sub { display: none; }
+  .topbar .nav { gap: 2px; }
+  .topbar .nav a { padding: 8px 10px; font-size: 13.5px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .brand-text { display: none; }
+  .topbar .nav a { padding: 8px 8px; font-size: 13px; }
+  .nav-sep { margin-inline: 2px; }
+}
